@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: Title and search description (what shows in a browser tab and Google) -->
+  <title>Practice Taco Co. | Cincinnati, OH (Practice Site)</title>
+  <meta name="description" content="Practice Taco Co. is a fictional restaurant website built so PR Scaled can practice editing and launching a client site. Not a real business.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e6007e'/%3E%3Cpath d='M6 20c0-6 4.5-11 10-11s10 5 10 11H6z' fill='%23f4c430'/%3E%3Cpath d='M8 20c1-4 4-8 8-8s7 4 8 8' fill='none' stroke='%237cc242' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='16' r='1.2' fill='%23e6007e'/%3E%3Ccircle cx='16' cy='14' r='1.2' fill='%23c0392b'/%3E%3Ccircle cx='20' cy='16' r='1.2' fill='%237cc242'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee:wght@400;700&amp;family=Rubik:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* EDIT: Colors — change these variables to retheme the whole site */
+    :root {
+      --bg: #fff8e1;
+      --s: #ffffff;
+      --t: #2b2118;
+      --a: #e6007e;
+      --a2: #7cc242;
+      --fh: "Bungee";
+      --fb: "Rubik";
+      --motif: repeating-linear-gradient(135deg, var(--a2) 0 12px, transparent 12px 24px);
+      --btnt: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--fb), system-ui, sans-serif; background: var(--bg); color: var(--t); line-height: 1.6; }
+    h1, h2, h3 { font-family: var(--fh), Georgia, serif; line-height: 1.15; margin: 0 0 .5em; }
+    a { color: var(--a); }
+    img { max-width: 100%; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0; }
+    .btn { display: inline-block; padding: 12px 22px; background: var(--a); color: var(--btnt, #fff); text-decoration: none; font-weight: 700; border-radius: 6px; border: 0; cursor: pointer; font-size: 1rem; }
+    .btn.alt { background: transparent; border: 2px solid currentColor; color: inherit; }
+    .card { background: var(--s); border-radius: 8px; padding: 22px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    table.hours { width: 100%; border-collapse: collapse; }
+    table.hours td { padding: 10px 8px; border-bottom: 1px solid rgba(128,128,128,.25); }
+    table.hours td:first-child { font-weight: 700; width: 40%; }
+    form.contact { display: grid; gap: 12px; }
+    form.contact input, form.contact textarea, form.contact select {
+      width: 100%; padding: 12px; border: 1px solid rgba(128,128,128,.4);
+      border-radius: 6px; font: inherit; background: var(--s); color: var(--t);
+    }
+    .note { font-size: .85rem; opacity: .8; }
+    .map-wrap { min-height: 260px; border-radius: 10px; overflow: hidden; background: var(--s); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .map-wrap iframe { display: block; width: 100%; height: 320px; border: 0; }
+    blockquote { margin: 0; font-style: italic; }
+    blockquote footer { font-style: normal; font-size: .85rem; opacity: .8; margin-top: 8px; }
+    .sample-tag { display: inline-block; margin-top: 10px; font-size: .75rem; font-weight: 700; font-style: normal; letter-spacing: .03em; text-transform: uppercase; background: #fff3a6; color: #3a3000; padding: 2px 8px; border-radius: 4px; }
+    .photos img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; display: block; }
+    .photos figcaption { font-size: .8rem; opacity: .75; margin-top: 8px; }
+    .price { font-weight: 700; color: var(--a); }
+    .sticky-head { position: sticky; top: 0; z-index: 10; }
+    .practice-banner { background: #2b2118; color: #fff8e1; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .04em; padding: 8px 16px; }
+    nav.top { background: var(--navbg, var(--s)); box-shadow: 0 1px 8px rgba(0,0,0,.08); }
+    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+    nav.top .brand { font-family: var(--fh); font-size: 1.15rem; font-weight: 700; color: inherit; text-decoration: none; }
+    nav.top ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
+    nav.top a { text-decoration: none; color: inherit; font-weight: 600; }
+    .burger { display: none; background: none; border: 0; font-size: 1.6rem; color: inherit; cursor: pointer; }
+    @media (max-width: 760px) {
+      nav.top ul { display: none; position: absolute; left: 0; right: 0; flex-direction: column; background: var(--navbg, var(--s)); padding: 16px 20px; box-shadow: 0 8px 16px rgba(0,0,0,.08); }
+      nav.top { position: relative; }
+      nav.top ul.open { display: flex; }
+      .burger { display: block; }
+      section { padding: 44px 0; }
+    }
+    footer.site { padding: 28px 0; text-align: center; font-size: .9rem; background: var(--footbg, rgba(0,0,0,.06)); }
+    .hero { background: var(--a); color: var(--btnt, #fff); padding: 90px 0 70px; text-align: left; position: relative; }
+    .hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--motif); }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); text-transform: uppercase; }
+    .hero .btn { background: var(--a2); color: var(--t); }
+    .hero .kicker { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; opacity: .9; margin: 0 0 8px; }
+    #services .grid .card { transform: rotate(-1deg); }
+    #services .grid .card:nth-child(even) { transform: rotate(1deg); }
+    .about-grid { display: grid; gap: 24px; grid-template-columns: 1.2fr .8fr; align-items: start; }
+    @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  </style>
+  <!-- EDIT: LocalBusiness schema — keep this marked as practice if you reuse the file for a real client, then swap in their real details -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Practice Taco Co. (practice site — not a real business)",
+    "description": "Fictional taqueria used as a PR Scaled practice website. Not a real restaurant.",
+    "url": "https://recordparker.github.io/practice-site/",
+    "telephone": "+1-555-555-0100",
+    "email": "example@example.com",
+    "servesCuisine": "Mexican",
+    "priceRange": "$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "511 Vine Street (Fountain Square, public landmark — practice location only)",
+      "addressLocality": "Cincinnati",
+      "addressRegion": "OH",
+      "postalCode": "45202",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.1015,
+      "longitude": -84.5120
+    },
+    "image": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1200&q=80",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="sticky-head">
+    <!-- Visible on every page load so nobody mistakes this for a real restaurant -->
+    <div class="practice-banner">Practice site — not a real business</div>
+    <nav class="top">
+      <div class="wrap">
+        <!-- EDIT: Brand name -->
+        <a class="brand" href="#">Practice Taco Co.</a>
+        <button class="burger" aria-label="Menu" onclick="document.getElementById('nl').classList.toggle('open')">&#9776;</button>
+        <ul id="nl">
+          <li><a href="#services">Menu</a></li>
+          <li><a href="#photos">Photos</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <!-- EDIT: Hero — headline, city, and tagline -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">Cincinnati, OH &middot; Practice location</p>
+      <h1>Practice Taco Co.</h1>
+      <p style="font-size:1.25rem;max-width:640px">Breakfast to dinner, made fast and made right. A finished example site for PR Scaled practice — not a real restaurant.</p>
+      <p>
+        <!-- EDIT: Phone -->
+        <a class="btn" href="tel:+15555550100">Call 555-0100</a>
+        <a class="btn alt" href="#contact">Send a message</a>
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- EDIT: Menu -->
+    <section id="services">
+      <div class="wrap">
+        <h2>What's on the menu</h2>
+        <p class="note">Sample menu and prices for practice only. Swap these for the client's real offerings before a real launch.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Street tacos</h3>
+            <p>Al pastor, carne asada, or fried fish on warm corn tortillas, with onion, cilantro, and salsa.</p>
+            <p class="price">From $3.50 <span class="note">(sample price)</span></p>
+          </div>
+          <div class="card">
+            <h3>Breakfast burritos</h3>
+            <p>Eggs, potatoes, cheese, and your choice of chorizo or veggies, wrapped and ready to go.</p>
+            <p class="price">From $8.00 <span class="note">(sample price)</span></p>
+          </div>
+          <div class="card">
+            <h3>To-go orders</h3>
+            <p>Call ahead or use the form below. Family packs and weekday lunch specials are easy to add later.</p>
+          </div>
+          <div class="card">
+            <h3>Party trays</h3>
+            <p>Taco bars and nacho trays for offices and weekend gatherings. Ask about 24-hour notice.</p>
+            <p class="price">From $45 <span class="note">(sample price)</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: Photos — replace each src (or drop a file next to index.html and point src at it, e.g. taco.jpg) -->
+    <section id="photos">
+      <div class="wrap">
+        <h2>A taste of the kitchen</h2>
+        <p class="note">Stock photos from Unsplash, used as stand-ins. Practice swapping one of these for a real client photo.</p>
+        <div class="grid photos">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="220" alt="Three street tacos with chopped onion, cilantro, and lime on a metal tray">
+            <figcaption>Sample photo (Unsplash) — not from a real Practice Taco Co. kitchen.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="220" alt="Close-up of a soft tortilla taco filled with seasoned meat, salsa, and fresh toppings">
+            <figcaption>Sample photo (Unsplash) — swap this src to practice.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="220" alt="A spread of tacos, salsa, and limes on a wooden table">
+            <figcaption>Sample photo (Unsplash) — good stand-in for a party tray shot.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: About -->
+    <section id="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div>
+            <h2>About Practice Taco Co.</h2>
+            <p>This is a finished version of a PR Scaled concept preview, rewritten as if a client had said yes. The business, phone number, email, reviews, and map pin are all fictional or use a public landmark, so you can edit freely.</p>
+            <p>In a real project, this paragraph would be the owner's story — when they opened, what they're known for, and what makes the place feel like a neighborhood regular. Keep it short, warm, and in their voice.</p>
+          </div>
+          <div class="card">
+            <h3>Find us</h3>
+            <!-- EDIT: Address -->
+            <p>Practice location (public landmark, not a restaurant):<br>
+            Fountain Square<br>
+            511 Vine Street<br>
+            Cincinnati, OH 45202</p>
+            <!-- EDIT: Phone -->
+            <p><a href="tel:+15555550100">555-0100</a></p>
+            <p><a href="mailto:example@example.com">example@example.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: Reviews — these are invented for practice. Never present them as real client testimonials. -->
+    <section id="reviews">
+      <div class="wrap">
+        <h2>What customers say</h2>
+        <p class="note" style="text-align:center">Sample reviews for editing practice only. They are not real customer quotes.</p>
+        <div class="grid">
+          <div class="card">
+            <blockquote>
+              <p>"The al pastor is always consistent and the salsa bar is stacked. We stop by after work most Thursdays."</p>
+              <footer>— A. Rivera</footer>
+            </blockquote>
+            <span class="sample-tag">Sample review</span>
+          </div>
+          <div class="card">
+            <blockquote>
+              <p>"Called ahead for a family pack and it was ready on time. Breakfast burritos saved our Saturday morning."</p>
+              <footer>— J. Cole</footer>
+            </blockquote>
+            <span class="sample-tag">Sample review</span>
+          </div>
+          <div class="card">
+            <blockquote>
+              <p>"Friendly counter, quick ticket, and they were happy to make a tray for our office lunch."</p>
+              <footer>— M. Patel</footer>
+            </blockquote>
+            <span class="sample-tag">Sample review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: Hours -->
+    <section id="hours">
+      <div class="wrap">
+        <h2>Hours</h2>
+        <div class="card">
+          <table class="hours">
+            <tr><td>Mon–Thu</td><td>11:00 AM – 9:00 PM</td></tr>
+            <tr><td>Fri–Sat</td><td>11:00 AM – 10:00 PM</td></tr>
+            <tr><td>Sun</td><td>11:00 AM – 8:00 PM</td></tr>
+          </table>
+          <p class="note">Sample hours for this practice site. Confirm real hours with the client before a live launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <div class="grid">
+          <div class="card">
+            <!--
+              EDIT: Contact form
+              This form is wired for Formspree, which emails new submissions to an address you choose.
+
+              Setup:
+              1. Create a form at https://formspree.io
+              2. Replace YOUR_FORM_ID in the action URL below with your form ID
+                 Example: action="https://formspree.io/f/xyzabcd"
+              3. Save, publish, and send a test message
+
+              Alternative — Netlify Forms:
+              If you host this site on Netlify instead of GitHub Pages, you can drop
+              the Formspree action and use Netlify's built-in forms instead:
+
+                <form class="contact" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                  <input type="hidden" name="form-name" value="contact">
+                  ...same fields as below...
+
+              Formspree is the simpler path while the site stays on GitHub Pages,
+              because GitHub Pages has no server-side form handling of its own.
+            -->
+            <form class="contact" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <label>Your name
+                <input type="text" name="name" placeholder="Your name" required>
+              </label>
+              <label>Email
+                <input type="email" name="email" placeholder="you@example.com" required>
+              </label>
+              <label>Phone
+                <input type="tel" name="phone" placeholder="555-0100">
+              </label>
+              <label>How can we help?
+                <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
+              </label>
+              <input type="hidden" name="_subject" value="Practice Taco Co. website form">
+              <button class="btn" type="submit">Send</button>
+              <p class="note">Practice form — not connected until you replace YOUR_FORM_ID. See GUIDE.md.</p>
+            </form>
+          </div>
+          <!-- EDIT: Map — change the q= search in the iframe src if the address changes. No API key needed. -->
+          <div class="map-wrap">
+            <iframe
+              title="Map of the practice location at Fountain Square, Cincinnati, Ohio"
+              src="https://www.google.com/maps?q=Fountain+Square,+Cincinnati,+OH&amp;output=embed"
+              width="600"
+              height="320"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- EDIT: Footer -->
+  <footer class="site">
+    <div class="wrap">
+      <p>Practice Taco Co. &middot; Cincinnati, OH</p>
+      <p>Practice site — not a real business</p>
+      <p><strong>Site by PR Scaled</strong></p>
+      <p class="note">Fictional practice website for PR Scaled (Maineville, OH). Sample reviews, menu prices, and contact details are not real. Map pin is Fountain Square, a public landmark, used only as a stand-in location.</p>
+    </div>
+  </footer>
+</body>
+</html>
