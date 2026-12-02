@@ -13,11 +13,11 @@
   <style>
     /* EDIT: Colors — change these variables to retheme the whole site */
     :root {
-      --bg: #fff8e1;
+      --bg: #fffdf7;
       --s: #ffffff;
-      --t: #2b2118;
-      --a: #e6007e;
-      --a2: #7cc242;
+      --t: #1f1a17;
+      --a: #ce1126;
+      --a2: #006847;
       --fh: "Bungee";
       --fb: "Rubik";
       --motif: repeating-linear-gradient(135deg, var(--a2) 0 12px, transparent 12px 24px);
@@ -49,11 +49,11 @@
     blockquote { margin: 0; font-style: italic; }
     blockquote footer { font-style: normal; font-size: .85rem; opacity: .8; margin-top: 8px; }
     .sample-tag { display: inline-block; margin-top: 10px; font-size: .75rem; font-weight: 700; font-style: normal; letter-spacing: .03em; text-transform: uppercase; background: #fff3a6; color: #3a3000; padding: 2px 8px; border-radius: 4px; }
-    .photos img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; display: block; }
+    .photos img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; display: block; }
     .photos figcaption { font-size: .8rem; opacity: .75; margin-top: 8px; }
     .price { font-weight: 700; color: var(--a); }
     .sticky-head { position: sticky; top: 0; z-index: 10; }
-    .practice-banner { background: #2b2118; color: #fff8e1; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .04em; padding: 8px 16px; }
+    .practice-banner { background: #006847; color: #ffffff; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .04em; padding: 8px 16px; }
     nav.top { background: var(--navbg, var(--s)); box-shadow: 0 1px 8px rgba(0,0,0,.08); }
     nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
     nav.top .brand { font-family: var(--fh); font-size: 1.15rem; font-weight: 700; color: inherit; text-decoration: none; }
@@ -71,7 +71,8 @@
     .hero { background: var(--a); color: var(--btnt, #fff); padding: 90px 0 70px; text-align: left; position: relative; }
     .hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--motif); }
     .hero h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); text-transform: uppercase; }
-    .hero .btn { background: var(--a2); color: var(--t); }
+    .hero .btn { background: var(--a2); color: #fff; }
+    .hero .btn.alt { background: #fff; color: var(--a2); border-color: #fff; }
     .hero .kicker { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; opacity: .9; margin: 0 0 8px; }
     #services .grid .card { transform: rotate(-1deg); }
     #services .grid .card:nth-child(even) { transform: rotate(1deg); }
@@ -86,7 +87,7 @@
     "name": "Practice Taco Co. (practice site — not a real business)",
     "description": "Fictional taqueria used as a PR Scaled practice website. Not a real restaurant.",
     "url": "https://recordparker.github.io/practice-site/",
-    "telephone": "+1-555-555-0100",
+    "telephone": "+1-513-555-0100",
     "email": "example@example.com",
     "servesCuisine": "Mexican",
     "priceRange": "$",
@@ -141,7 +142,7 @@
       <p style="font-size:1.25rem;max-width:640px">Breakfast to dinner, made fast and made right. A finished example site for PR Scaled practice — not a real restaurant.</p>
       <p>
         <!-- EDIT: Phone -->
-        <a class="btn" href="tel:+15555550100">Call 555-0100</a>
+        <a class="btn" href="tel:+15135550100">Call (513) 555-0100</a>
         <a class="btn alt" href="#contact">Send a message</a>
       </p>
     </div>
@@ -157,7 +158,7 @@
           <div class="card">
             <h3>Street tacos</h3>
             <p>Al pastor, carne asada, or fried fish on warm corn tortillas, with onion, cilantro, and salsa.</p>
-            <p class="price">From $3.50 <span class="note">(sample price)</span></p>
+            <p class="price">$5 <span class="note">(sample price)</span></p>
           </div>
           <div class="card">
             <h3>Breakfast burritos</h3>
@@ -181,20 +182,17 @@
     <section id="photos">
       <div class="wrap">
         <h2>A taste of the kitchen</h2>
-        <p class="note">Stock photos from Unsplash, used as stand-ins. Practice swapping one of these for a real client photo.</p>
+        <p class="note">Photos live in the images folder. Swap a file to change a photo.</p>
         <div class="grid photos">
           <figure>
-            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="220" alt="Three street tacos with chopped onion, cilantro, and lime on a metal tray">
-            <figcaption>Sample photo (Unsplash) — not from a real Practice Taco Co. kitchen.</figcaption>
-          </figure>
+            <img src="images/taco-1.jpg" width="800" height="280" alt="Three crunchy beef tacos with shredded lettuce, cheddar, tomato, and sour cream on a plate" loading="lazy">
+                      </figure>
           <figure>
-            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="220" alt="Close-up of a soft tortilla taco filled with seasoned meat, salsa, and fresh toppings">
-            <figcaption>Sample photo (Unsplash) — swap this src to practice.</figcaption>
-          </figure>
+            <img src="images/taco-2.jpg" width="800" height="280" alt="A row of hard-shell tacos topped with avocado, diced tomato, crumbled cheese, and a creamy drizzle" loading="lazy">
+                      </figure>
           <figure>
-            <img src="https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="220" alt="A spread of tacos, salsa, and limes on a wooden table">
-            <figcaption>Sample photo (Unsplash) — good stand-in for a party tray shot.</figcaption>
-          </figure>
+            <img src="images/taco-3.jpg" width="800" height="280" alt="Four soft corn tortilla tacos with seasoned beef, cheddar, red onion, and cilantro, served with lime and sour cream" loading="lazy">
+                      </figure>
         </div>
       </div>
     </section>
@@ -216,7 +214,7 @@
             511 Vine Street<br>
             Cincinnati, OH 45202</p>
             <!-- EDIT: Phone -->
-            <p><a href="tel:+15555550100">555-0100</a></p>
+            <p><a href="tel:+15135550100">(513) 555-0100</a></p>
             <p><a href="mailto:example@example.com">example@example.com</a></p>
           </div>
         </div>
@@ -303,7 +301,7 @@
                 <input type="email" name="email" placeholder="you@example.com" required>
               </label>
               <label>Phone
-                <input type="tel" name="phone" placeholder="555-0100">
+                <input type="tel" name="phone" placeholder="(513) 555-0100">
               </label>
               <label>How can we help?
                 <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
